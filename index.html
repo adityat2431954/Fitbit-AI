@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fitbit AI | Fitness Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <header>
+      <div class="logo">♥</div>
+      <div>
+        <h1>Fitbit <b>AI</b></h1>
+        <p>Personal Fitness Monitoring System</p>
+      </div>
+      <span id="date"></span>
+    </header>
+
+    <section class="hero">
+      <small>WELCOME 👋</small>
+      <h2>Track your health.<br><b>Improve your lifestyle.</b></h2>
+      <p>Enter your daily health information to receive fitness insights.</p>
+    </section>
+
+    <section class="panel">
+      <h3>📊 Today's Health Data</h3>
+
+      <div class="inputs">
+        <label>Steps<input id="steps" type="number" placeholder="8000"></label>
+        <label>Heart Rate<input id="heart" type="number" placeholder="72"></label>
+        <label>Sleep Hours<input id="sleep" type="number" step=".1" placeholder="7.5"></label>
+        <label>Height (cm)<input id="height" type="number" placeholder="170"></label>
+        <label>Weight (kg)<input id="weight" type="number" placeholder="65"></label>
+      </div>
+
+      <div class="buttons">
+        <button onclick="analyze()">Analyze Health →</button>
+        <button class="reset" onclick="resetData()">Reset</button>
+      </div>
+    </section>
+
+    <section class="cards">
+
+      <div class="card">
+        <span>⚖️ BMI</span>
+        <strong id="bmi">--</strong>
+        <small id="bmiText">Waiting for data</small>
+      </div>
+
+      <div class="card">
+        <span>💚 HEALTH SCORE</span>
+        <strong><i id="score">--</i>/100</strong>
+        <div class="bar"><em id="scoreBar"></em></div>
+        <small id="scoreText">Complete analysis</small>
+      </div>
+
+      <div class="card">
+        <span>👟 STEPS</span>
+        <strong id="stepResult">--</strong>
+        <div class="bar orange"><em id="stepBar"></em></div>
+        <small>Goal: 8,000</small>
+      </div>
+
+      <div class="card">
+        <span>😴 SLEEP</span>
+        <strong id="sleepResult">--</strong>
+        <div class="bar purple"><em id="sleepBar"></em></div>
+        <small>Target: 7–9 hours</small>
+      </div>
+
+    </section>
+
+    <section class="grid">
+
+      <div class="panel">
+        <h3>💡 Fitness Insights</h3>
+        <div id="advice" class="advice">
+          Enter your data and click <b>Analyze Health</b>.
+        </div>
+      </div>
+
+      <div class="panel heart">
+        <h3>❤️ Heart Rate</h3>
+        <strong id="heartResult">--</strong>
+        <small>BPM</small>
+        <p id="heartText">Waiting for data...</p>
+      </div>
+
+    </section>
+
+    <section class="panel chart">
+      <h3>📈 Health Overview</h3> 
+      <canvas id="heal nthChart"></canvas>
+    </section>
+
+    <footer>Fitbit AI • Fitness tracking and educational purposes only</footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
